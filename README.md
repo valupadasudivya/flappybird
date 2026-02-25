@@ -1,73 +1,64 @@
-# 🐦 FlappyBird — Ready-to-Run Godot 4 Project
+# Flappy Bird — by Divya Valapadasu
 
-## ✅ How to Use This
+A premium Flappy Bird game built with **Godot Engine 4.3+**, featuring fully procedural graphics, synth audio, difficulty scaling, and persistent high scores — all in a clean, zero-dependency project.
 
-### Step 1 — Copy these files into your Godot project folder
-You already created a Godot project. Find that folder on your computer.
-Copy ALL of these files into it:
+## Features
+
+- **Procedural Graphics** — Gradient sky, parallax clouds, metallic gradient pipes with caps, animated bird with wing flap
+- **Synth Audio** — Flap chirp, score ding, and death buzz generated from code (no audio files needed)
+- **Start Screen** — Title, creator credit, best score display, and START GAME button
+- **Game Over Screen** — Score, best score, medal system (Bronze → Platinum), PLAY AGAIN button
+- **Difficulty Scaling** — Pipes speed up and gap narrows as your score increases
+- **Persistent High Score** — Best score saved to disk between sessions
+- **Screen Shake** — Camera shake on death for game feel
+- **Score Pop Animation** — Score label bounces on each point earned
+
+## Controls
+
+| Input | Action |
+|-------|--------|
+| **Space** | Flap (during gameplay) |
+| **Left Click** | Flap (during gameplay) |
+| **START GAME** button | Begin playing |
+| **PLAY AGAIN** button | Restart after game over |
+
+## How to Run
+
+1. Install [Godot Engine 4.3+](https://godotengine.org/download)
+2. Open Godot → **Import** → Select this project folder
+3. Press **F5** to play
+
+## How to Export
+
+1. **Project → Export** → Add preset (Windows / macOS / Linux / Web)
+2. Download export templates if prompted
+3. Click **Export Project**
+
+## Medal System
+
+| Medal | Score Required |
+|-------|---------------|
+| **Platinum** | 40+ |
+| **Gold** | 20+ |
+| **Silver** | 10+ |
+| **Bronze** | 5+ |
+
+## Project Structure
 
 ```
-project.godot     ← REPLACE the existing one
-main.tscn
-pipe.tscn
-player.gd
-pipe.gd
-pipe_spawner.gd
-score_area.gd
-ui.gd
-CLAUDE.md
+├── project.godot       # Engine configuration
+├── main.tscn           # Main scene (all nodes)
+├── main.gd             # Game coordinator
+├── bird.gd             # Bird physics, input, drawing
+├── pipe.gd             # Pipe movement, collision, drawing
+├── pipe.tscn           # Pipe scene (collision + score area)
+├── ui.gd               # UI controller (menus, scoring, medals)
+├── background.gd       # Gradient sky + parallax clouds
+├── camera.gd           # Screen shake on death
+├── audio_manager.gd    # Synth audio generation
+└── README.md           # This file
 ```
 
-> ⚠️ Replace project.godot when asked — the new one has the right screen size settings.
+## Credits
 
-### Step 2 — Open in Godot
-1. Open Godot Engine
-2. In the Project Manager, click your FlappyBird project
-3. Click "Edit" to open it
-
-### Step 3 — Press Play
-Press **F5** (or the ▶ button at the top)
-
-If it asks "Select Main Scene" → choose **main.tscn**
-
-### Step 4 — Play!
-- Press **SPACE** to jump
-- Fly through the pipes
-- Score increases each pipe you pass
-- Hit a pipe = Game Over (auto-restarts after 2 seconds)
-
----
-
-## 🖥️ How to Use with Claude Code
-
-Claude Code is a terminal tool that can edit these files directly.
-Open your terminal in this folder and run:
-
-```bash
-claude
-```
-
-Then tell it things like:
-- *"Make the game harder as the score increases"*
-- *"Add a high score that saves between sessions"*
-- *"Add a start screen before the game begins"*
-- *"Make the pipes move faster"*
-- *"Add a flapping animation to the bird"*
-
-Claude Code will read CLAUDE.md automatically and understand the project structure.
-
----
-
-## 📁 File Descriptions
-
-| File | What it does |
-|---|---|
-| `project.godot` | Project settings: 720×1280 screen, canvas stretch |
-| `main.tscn` | The game scene: contains Player, Ground, UI, PipeSpawner |
-| `pipe.tscn` | A single pipe obstacle (top pipe + bottom pipe + score zone) |
-| `player.gd` | Bird logic: gravity, jumping, game over detection |
-| `pipe.gd` | Pipe moves left, deletes itself when off screen |
-| `pipe_spawner.gd` | Creates a new pipe every 1.5 seconds at random heights |
-| `score_area.gd` | Detects when bird flies through the gap, adds 1 point |
-| `ui.gd` | Shows score number and "GAME OVER" message |
-| `CLAUDE.md` | Instructions for Claude Code to understand this project |
+Created by **Divya Valapadasu**
